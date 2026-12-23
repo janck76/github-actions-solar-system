@@ -7,9 +7,6 @@ on:
       - main
       - 'feature/*'
 
-permissions:
-  contents: read
-  packages: write
 
 env: 
   MONGO_URI: mongodb+srv://supercluster.d83jj.mongodb.net/superData
@@ -74,6 +71,9 @@ jobs:
             retention-days: 5
 
     docker:
+        permissions:
+          contents: read
+          packages: write
         needs: [unit-testing, code-coverage]
         runs-on: ubuntu-latest
         steps:
